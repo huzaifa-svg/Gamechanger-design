@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Plagiarism Detector - CS Teacher Tool</title>
+    <link rel="stylesheet" href="plagiarism.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="icon">🔍</span>
+                    Code Plagiarism Detector
+                </h1>
+                <p class="subtitle">Detect code similarity and identify potential plagiarism</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="code-inputs">
+                    <div class="code-input-wrapper">
+                        <div class="input-header">
+                            <h2>Student 1 Code</h2>
+                            <span class="line-count" id="lineCount1">0 lines</span>
+                        </div>
+                        <textarea 
+                            id="code1" 
+                            class="code-textarea" 
+                            placeholder="Paste the first code here... (unlimited lines)"
+                            spellcheck="false"></textarea>
+                    </div>
+
+                    <div class="divider">
+                        <span class="vs-badge">VS</span>
+                    </div>
+
+                    <div class="code-input-wrapper">
+                        <div class="input-header">
+                            <h2>Student 2 Code</h2>
+                            <span class="line-count" id="lineCount2">0 lines</span>
+                        </div>
+                        <textarea 
+                            id="code2" 
+                            class="code-textarea" 
+                            placeholder="Paste the second code here... (unlimited lines)"
+                            spellcheck="false"></textarea>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <button id="analyzeBtn" class="analyze-btn">
+                        <span class="btn-icon">⚡</span>
+                        Analyze Similarity
+                    </button>
+                    <button id="clearBtn" class="clear-btn">
+                        <span class="btn-icon">🗑️</span>
+                        Clear All
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator hidden">
+                <div class="spinner"></div>
+                <p>Analyzing code similarity...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <!-- Similarity Score -->
+                <div class="similarity-card">
+                    <h2>Similarity Score</h2>
+                    <div class="score-display">
+                        <div class="score-circle" id="scoreCircle">
+                            <span class="score-value" id="scoreValue">0%</span>
+                        </div>
+                        <div class="score-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Matching Lines:</span>
+                                <span class="detail-value" id="matchCount">0</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Lines (Code 1):</span>
+                                <span class="detail-value" id="totalLines1">0</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Lines (Code 2):</span>
+                                <span class="detail-value" id="totalLines2">0</span>
+                            </div>
+                            <div class="verdict" id="verdict"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Similarity Distribution</h3>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Line Comparison</h3>
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Side-by-Side Comparison -->
+                <div class="comparison-section">
+                    <h2>Side-by-Side Comparison</h2>
+                    <p class="comparison-note">Highlighted lines indicate matching or similar code</p>
+                    <div class="comparison-container">
+                        <div class="comparison-code">
+                            <h3>Student 1 Code</h3>
+                            <div class="code-display" id="codeDisplay1"></div>
+                        </div>
+                        <div class="comparison-code">
+                            <h3>Student 2 Code</h3>
+                            <div class="code-display" id="codeDisplay2"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with Java OOP + HTML/CSS/JS | Perfect for CS Teachers 👨‍🏫</p>
+        </footer>
+    </div>
+
+    <script src="plagiarism.js"></script>
+</body>
+</html>
