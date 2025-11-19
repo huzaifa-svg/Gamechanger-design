@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Plagiarism Detector | Professional Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-code-branch"></i>
+                <h1>Code Plagiarism Detector</h1>
+            </div>
+            <div class="subtitle">Advanced Similarity Analysis System</div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="section-header">
+                    <i class="fas fa-upload"></i>
+                    <h2>Paste Code Submissions</h2>
+                </div>
+
+                <div class="code-inputs">
+                    <!-- Code 1 -->
+                    <div class="code-input-container">
+                        <div class="input-header">
+                            <label for="fileName1">
+                                <i class="fas fa-user"></i> Student 1
+                            </label>
+                            <input
+                                type="text"
+                                id="fileName1"
+                                placeholder="Enter student name or ID"
+                                value="Student 1"
+                            >
+                        </div>
+                        <div class="textarea-wrapper">
+                            <textarea
+                                id="code1"
+                                class="code-input"
+                                placeholder="Paste first code submission here... (Unlimited lines supported)"
+                            ></textarea>
+                            <div class="line-count">Lines: <span id="lines1">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Code 2 -->
+                    <div class="code-input-container">
+                        <div class="input-header">
+                            <label for="fileName2">
+                                <i class="fas fa-user"></i> Student 2
+                            </label>
+                            <input
+                                type="text"
+                                id="fileName2"
+                                placeholder="Enter student name or ID"
+                                value="Student 2"
+                            >
+                        </div>
+                        <div class="textarea-wrapper">
+                            <textarea
+                                id="code2"
+                                class="code-input"
+                                placeholder="Paste second code submission here... (Unlimited lines supported)"
+                            ></textarea>
+                            <div class="line-count">Lines: <span id="lines2">0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="compareBtn" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Analyze Similarity
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <i class="fas fa-eraser"></i> Clear All
+                    </button>
+                    <button id="loadSampleBtn" class="btn btn-info">
+                        <i class="fas fa-flask"></i> Load Sample
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing code similarity...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <div class="section-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h2>Analysis Results</h2>
+                </div>
+
+                <!-- Summary Card -->
+                <div class="summary-card">
+                    <div class="verdict-badge" id="verdictBadge">
+                        <span id="verdictText">ANALYZING...</span>
+                    </div>
+                    <div class="similarity-percentage">
+                        <div class="percentage-circle">
+                            <span id="overallPercentage">0%</span>
+                        </div>
+                        <p>Overall Similarity</p>
+                    </div>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: #4fc3f7;">
+                            <i class="fas fa-stream"></i>
+                        </div>
+                        <div class="metric-info">
+                            <div class="metric-value" id="lineSimilarity">0%</div>
+                            <div class="metric-label">Line Similarity</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: #81c784;">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="metric-info">
+                            <div class="metric-value" id="tokenSimilarity">0%</div>
+                            <div class="metric-label">Token Similarity</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: #ffb74d;">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="metric-info">
+                            <div class="metric-value" id="structuralSimilarity">0%</div>
+                            <div class="metric-label">Structural Similarity</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: #e57373;">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <div class="metric-info">
+                            <div class="metric-value" id="matchingLines">0</div>
+                            <div class="metric-label">Matching Lines</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Section -->
+                <div class="chart-container">
+                    <h3><i class="fas fa-chart-pie"></i> Similarity Breakdown</h3>
+                    <canvas id="similarityChart"></canvas>
+                </div>
+
+                <!-- Side-by-side Comparison -->
+                <div class="comparison-container">
+                    <h3><i class="fas fa-columns"></i> Side-by-Side Comparison with Highlighted Matches</h3>
+                    <div class="comparison-wrapper">
+                        <div class="comparison-code">
+                            <div class="comparison-header">
+                                <i class="fas fa-user"></i> <span id="compFileName1">Student 1</span>
+                            </div>
+                            <pre id="comparison1" class="comparison-content"></pre>
+                        </div>
+
+                        <div class="comparison-code">
+                            <div class="comparison-header">
+                                <i class="fas fa-user"></i> <span id="compFileName2">Student 2</span>
+                            </div>
+                            <pre id="comparison2" class="comparison-content"></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matching Lines Details -->
+                <div class="matches-container">
+                    <h3><i class="fas fa-list-check"></i> Detailed Matches</h3>
+                    <div id="matchesList" class="matches-list"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                <i class="fas fa-graduation-cap"></i>
+                Code Plagiarism Detector | Built with Java OOP + HTML/CSS/JS
+            </p>
+            <p class="footer-note">Perfect for CS Teachers & Academic Institutions</p>
+        </footer>
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Main Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
